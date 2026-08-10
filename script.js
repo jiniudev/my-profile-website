@@ -64,7 +64,7 @@ const commands = {
       "Available commands:",
       "  help          show this message",
       "  clear         clear the console",
-      "  whoami        display user info",
+      "  whoami        display info about me",
       "  about         read about.txt",
       "  ls            list social links",
       "  projects      list projects",
