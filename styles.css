@@ -1,4 +1,4 @@
-/* Mozilla-rebrand inspired terminal palette */
+/* still cant believe lebron is going to the sixers */
 :root {
   --bg: #0c0c0c;
   --bg-panel: #141414;
@@ -35,7 +35,7 @@ body {
   cursor: none;
 }
 
-/* CRT effects */
+/* lebron effects */
 .crt-overlay {
   position: fixed;
   inset: 0;
@@ -312,7 +312,7 @@ body.is-booting .console-input {
   color: var(--accent-alt);
 }
 
-/* Subtle screen curvature on larger displays */
+/* hey have you read blue box yet? lowkey top 3 manga of all time for me. I havent seen the anime but ive also heard pretty good things about it aswell so i would reccomend watching or reading it */
 @media (min-width: 640px) {
   .terminal {
     padding-top: 3rem;
@@ -347,7 +347,7 @@ body.is-booting .console-input {
   }
 }
 
-/* BIOS startup screen */
+/*startup screen */
 .bios-screen {
   position: fixed;
   inset: 0;
