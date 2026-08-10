@@ -103,10 +103,6 @@ body {
   color: var(--accent-alt);
 }
 
-.command-gated[hidden] {
-  display: none;
-}
-
 .console-motd {
   margin-bottom: 1rem;
   color: var(--text);
@@ -595,3 +591,4 @@ body.megadeath-blackout {
     animation: none;
   }
 }
+
