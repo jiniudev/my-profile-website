@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal profile — terminal edition">
+  <title>~/profile — YOUR NAME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-booting">
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div id="bios-screen" class="bios-screen" role="dialog" aria-label="System startup" aria-live="polite">
+    <header class="bios-header">
+      <pre class="bios-logo" aria-hidden="true">
+    
+                         ___  ____  
+     | (_)_ __ (_)_   _ / _ \/ ___| 
+  _  | | | '_ \| | | | | | | \___ \ 
+ | |_| | | | | | | |_| | |_| |___) |
+  \___/|_|_| |_|_|\__,_|\___/|____/ 
+                                    
+      </pre>
+      <p class="bios-version">ProfileBIOS v2.14 · Release 08/09/2026</p>
+    </header>
+
+    <div class="bios-body">
+      <div id="bios-lines" class="bios-lines"></div>
+
+      <div class="bios-memory" id="bios-memory-row" hidden>
+        <span>Memory Test:</span>
+        <span id="bios-memory-count">0</span>
+        <span>KB OK</span>
+      </div>
+
+      <div class="bios-progress" aria-hidden="true">
+        <div class="bios-progress-bar" id="bios-progress-bar"></div>
+      </div>
+    </div>
+
+    <footer class="bios-footer">
+      <p id="bios-prompt" class="bios-prompt" hidden>
+        Press any key to boot profile<span class="bios-cursor">_</span>
+      </p>
+    </footer>
+  </div>
+
+  <main class="terminal" aria-hidden="true">
+    <header class="terminal-header">
+      <pre class="ascii-art" aria-hidden="true">
+╔══════════════════════════════════════╗
+║   J I N I U  v1.0  ║
+╚══════════════════════════════════════╝
+      </pre>
+      <p class="boot-line" id="boot-status">Initializing...</p>
+    </header>
+
+    <section class="block" aria-labelledby="whoami-heading">
+      <div class="prompt-line">
+        <span class="prompt">guest@profile</span><span class="path">:~$</span>
+        <span class="command">whoami</span>
+      </div>
+      <div class="output" id="whoami-heading">
+        <h1 class="name">JINIU</h1>
+        <p class="tagline">Student · Web Developer · Photovoltaics Enthusiast</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="about-heading">
+      <div class="prompt-line">
+        <span class="prompt">guest@profile</span><span class="path">:~$</span>
+        <span class="command">about me.txt</span>
+      </div>
+      <div class="output about" id="about-heading">
+        <p>
+          Hello! I'm an electrical engineering student at the Pennsylvania State University.
+           I am interested in power systems and photovoltaics mainly but I also like working on software development
+            and embedded systems. I also like making custom controller PCBs for fighting games and custom keyboards.
+        </p>
+        <p>
+          There are a lot of projects I'm working on and also a bunch of projects
+           I technically finished but a lot more i want to do so yeah always busy.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="links-heading">
+      <div class="prompt-line">
+        <span class="prompt">guest@profile</span><span class="path">:~$</span>
+        <span class="command">ls ~/links</span>
+      </div>
+      <ul class="output links" id="links-heading">
+        <li>
+          <span class="link-prefix">drwxr-xr-x</span>
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">
+            github.com/jiniudev
+          </a>
+        </li>
+        <li>
+          <span class="link-prefix">drwxr-xr-x</span>
+          <a href="https://https://gitlab.com/jiniu1" target="_blank" rel="noopener noreferrer">
+            gitlab.com/jiniu1
+          </a>
+        </li>
+        <li>
+          <span class="link-prefix">drwxr-xr-x</span>
+          <a href="https://linkedin.com/in/lee-jiniu" target="_blank" rel="noopener noreferrer">
+            linkedin.com/in/lee-jiniu
+          </a>
+        </li>
+        <li>
+          <span class="link-prefix">-rw-r--r--</span>
+          <a href="mailto:jiniu@jiniu.mozmail.com">
+            jiniu@jiniu.mozmail.com
+          </a>
+        </li>
+      </ul>
+      <p class="links-hint">type help for a list of commands</p>
+    </section>
+
+    <section class="console block" id="console" aria-label="Interactive terminal">
+      <div id="console-history" class="console-history"></div>
+      <label class="prompt-line console-input-line" for="console-input">
+        <span class="prompt">guest@profile</span><span class="path">:~$</span>
+        <span id="console-mirror" class="console-mirror"></span>
+        <span class="cursor" id="console-cursor" aria-hidden="true">█</span>
+        <input
+          id="console-input"
+          class="console-input"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Terminal command input"
+          disabled
+        >
+      </label>
+    </section>
+
+    <footer class="terminal-footer">
+      <p>Session active · <span id="clock">--:--:--</span> · 현재 세션 활성</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
