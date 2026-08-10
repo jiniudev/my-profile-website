@@ -170,7 +170,7 @@ const CONSOLE_OUTPUT_CHAR_DELAY = 10;
 const GLITCH_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*<>?/\\|[]{}01";
 
 const WELCOME_MESSAGE = [
-  "Welcome to JiniuOS.",
+  "Welcome to JiniuDEV.",
   "",
   "Try these commands to get started:",
   "  whoami    view my profile",
