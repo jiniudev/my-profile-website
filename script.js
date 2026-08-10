@@ -64,7 +64,7 @@ const commands = {
       "Available commands:",
       "  help          show this message",
       "  clear         clear the console",
-      "  whoami        display info about me",
+      "  whoami        display user info",
       "  about         read about.txt",
       "  ls            list social links",
       "  projects      list projects",
@@ -80,10 +80,20 @@ const commands = {
     return { clear: true };
   },
   whoami() {
-    return { reveal: "whoami-section" };
+    return [
+      "JINIU",
+      "Student · Web Developer · Photovoltaics Enthusiast",
+    ].join("\n");
   },
   about() {
-    return { reveal: "about-section" };
+    return [
+      "I'm an electrical engineering student at the Pennsylvania State University.",
+      "I am interested in power systems and photovoltaics mainly but I also like working on software development",
+      "and embedded systems. I also like making custom controller PCBs for fighting games and custom keyboards.",
+      "",
+      "There are a lot of projects I'm working on and also a bunch of projects",
+      "I technically finished but a lot more i want to do so yeah always busy.",
+    ].join("\n");
   },
   ls() {
     return [
@@ -170,7 +180,7 @@ const CONSOLE_OUTPUT_CHAR_DELAY = 10;
 const GLITCH_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*<>?/\\|[]{}01";
 
 const WELCOME_MESSAGE = [
-  "Welcome to JiniuDEV.",
+  "Welcome to JiniuOS.",
   "",
   "Try these commands to get started:",
   "  whoami    view my profile",
@@ -332,8 +342,6 @@ function prepareRevealUnits() {
       return;
     }
 
-    if (block.classList.contains("command-gated")) return;
-
     const prompt = block.querySelector(".prompt-line");
     if (prompt) {
       revealUnits.push({ el: prompt, kind: "prompt" });
@@ -358,54 +366,6 @@ function prepareRevealUnits() {
   }
 
   revealUnits.forEach(({ el }) => el.classList.add("reveal-unit"));
-}
-
-function collectSectionRevealUnits(section) {
-  const units = [];
-  const prompt = section.querySelector(".prompt-line");
-
-  if (prompt) {
-    units.push({ el: prompt, kind: "prompt" });
-  }
-
-  const output = section.querySelector(".output");
-  if (output) {
-    output.querySelectorAll(":scope > *").forEach((child) => {
-      units.push({ el: child, kind: child.matches("li") ? "link" : "plain" });
-    });
-  }
-
-  units.forEach(({ el }) => el.classList.add("reveal-unit"));
-  return units;
-}
-
-async function revealGatedSection(sectionId) {
-  const section = document.getElementById(sectionId);
-  if (!section) return;
-
-  if (section.classList.contains("is-unlocked")) {
-    section.scrollIntoView({ block: "start", behavior: "smooth" });
-    scrollToLatestConsole(true);
-    return;
-  }
-
-  section.hidden = false;
-  section.classList.add("is-unlocked");
-
-  const units = collectSectionRevealUnits(section);
-
-  if (REDUCED_MOTION) {
-    units.forEach(({ el }) => el.classList.add("is-visible"));
-    section.scrollIntoView({ block: "start", behavior: "auto" });
-    scrollToLatestConsole(true);
-    return;
-  }
-
-  for (const unit of units) {
-    await revealUnit(unit);
-  }
-
-  scrollToLatestConsole(true);
 }
 
 async function showWelcomeMessage() {
@@ -720,12 +680,6 @@ async function submitConsoleLine(rawLine) {
 
   if (typeof output === "object" && output.clear) {
     consoleHistory.innerHTML = "";
-    finishConsoleAction();
-    return;
-  }
-
-  if (typeof output === "object" && output.reveal) {
-    await revealGatedSection(output.reveal);
     finishConsoleAction();
     return;
   }
