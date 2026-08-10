@@ -35,12 +35,12 @@ const projects = [
     started: "2026-02",
   },
   {
-    name: "Project Gamma",
-    description: "Placeholder description — third template slot for a future build or experiment.",
+    name: "chromium fork browser",
+    description: "making a custom browser",
     status: "planned",
     details:
-      "Placeholder detailed overview — outline the idea, planned scope, and what you hope to build once you start.",
-    type: "hardware",
+      "I plan on make a custom fork of thorium browser and make it my own",
+    type: "software (chromium fork)",
     started: "TBD",
   },
 ];
