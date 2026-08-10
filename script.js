@@ -15,6 +15,49 @@ const consoleMirror = document.getElementById("console-mirror");
 const PROMPT_USER = "guest@profile";
 const PROMPT_PATH = ":~$";
 
+const projects = [
+  {
+    name: "KZR Orion FGC Controller",
+    description: "Custom FGC controller for smash bros that I designed and built",
+    status: "completed but with an asterisk",
+    details:
+      "For my high school senior year personal project, I designed and built a custom controller specifically for fighting games. I used a Raspberry Pi Pico as the microcontroller and designed a PCB in KiCad. I also designed and produced a custom laser-cut enclosure for it, giving it a professional finish. I used the GP2040-CE firnware. It is compatible with any game systems (and also Windows and Linux and also probably macOS but i havent tried cuz im too broke for Apple",
+    type: "hardware",
+    started: "2026-04",
+  },
+  {
+    name: "PV Cell I-V Curve Simulator",
+    description: "Models a single diode equivalent circuit of a photovoltaic cell and plots I-V and P-V curves under varying temperature and irradiance",
+    status: "in progress",
+    details:
+      "Models a PV module as a photocurrent source + diode + series/shunt resistances and solves the implicit I-V equation numerically across a voltage sweep",
+    type: "software (MATLABS)",
+    started: "2026-02",
+  },
+  {
+    name: "Project Gamma",
+    description: "Placeholder description — third template slot for a future build or experiment.",
+    status: "planned",
+    details:
+      "Placeholder detailed overview — outline the idea, planned scope, and what you hope to build once you start.",
+    type: "hardware",
+    started: "TBD",
+  },
+];
+
+function formatProjectDetail(project, number) {
+  return [
+    `~/projects/${project.name.toLowerCase().replace(/\s+/g, "-")}`,
+    "─".repeat(36),
+    `name         : ${project.name}`,
+    `status       : ${project.status}`,
+    `project type : ${project.type}`,
+    `started      : ${project.started}`,
+    "",
+    project.details,
+  ].join("\n");
+}
+
 const commands = {
   help() {
     return [
@@ -24,6 +67,8 @@ const commands = {
       "  whoami        display user info",
       "  about         read about.txt",
       "  ls            list social links",
+      "  projects      list projects",
+      "  open <n>      view project details",
       "  date          show current date/time",
       "  echo <text>   print text",
       "  megadeath     wouldn't you like to know weatherboy",
@@ -50,6 +95,35 @@ const commands = {
       "-rw-r--r--  mailto:jiniu@jiniu.mozmail.com",
     ].join("\n");
   },
+  projects() {
+    const lines = ["~/projects", "─".repeat(36)];
+
+    projects.forEach((project, index) => {
+      lines.push(`[${index + 1}] ${project.name}`);
+      lines.push(`    ${project.description}`);
+      lines.push(`    status: ${project.status}`);
+      if (index < projects.length - 1) lines.push("");
+    });
+
+    lines.push("");
+    lines.push("use open <number> for more detailed information");
+    lines.push(`example: open 1`);
+
+    return lines.join("\n");
+  },
+  open(id) {
+    const number = Number.parseInt(id, 10);
+
+    if (!id || Number.isNaN(number) || number < 1 || number > projects.length) {
+      return [
+        "Usage: open <number>",
+        `Example: open 1`,
+        `Valid range: 1-${projects.length}`,
+      ].join("\n");
+    }
+
+    return formatProjectDetail(projects[number - 1], number);
+  },
   date() {
     return new Date().toString();
   },
@@ -65,7 +139,7 @@ const biosSteps = [
   { text: "ProfileBIOS Setup Utility", className: "highlight" },
   { text: "Copyright (C) 2026, JINIU Systems", className: "dim" },
   { text: "", delay: 200 },
-  { text: "CPU  : ProfileCore i7-12700K @ 4.90GHz", ok: true },
+  { text: "CPU  : Intel i67 89200k", ok: true },
   { text: "Cache: L1 32KB / L2 256KB / L3 12MB", className: "dim" },
   { text: "", delay: 150 },
   { type: "memory" },
@@ -347,7 +421,7 @@ async function typeFooter(footer, delayMs) {
 
 async function revealBootStatus(el) {
   const messages = [
-    "Loading kernel modules...",
+    "Checking if epstein is alive...",
     "Mounting /home/profile...",
     "Starting network stack...",
     "Profile system ready.",
