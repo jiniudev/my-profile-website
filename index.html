@@ -61,7 +61,7 @@
       <p class="boot-line" id="boot-status">Initializing...</p>
     </header>
 
-    <section class="block" aria-labelledby="whoami-heading">
+    <section class="block command-gated" id="whoami-section" hidden aria-labelledby="whoami-heading">
       <div class="prompt-line">
         <span class="prompt">guest@profile</span><span class="path">:~$</span>
         <span class="command">whoami</span>
@@ -72,10 +72,10 @@
       </div>
     </section>
 
-    <section class="block" aria-labelledby="about-heading">
+    <section class="block command-gated" id="about-section" hidden aria-labelledby="about-heading">
       <div class="prompt-line">
         <span class="prompt">guest@profile</span><span class="path">:~$</span>
-        <span class="command">about me.txt</span>
+        <span class="command">about</span>
       </div>
       <div class="output about" id="about-heading">
         <p>
@@ -121,7 +121,6 @@
           </a>
         </li>
       </ul>
-      <p class="links-hint">type help for a list of commands</p>
     </section>
 
     <section class="console block" id="console" aria-label="Interactive terminal">
